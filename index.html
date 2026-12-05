@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ES・レポート文字数＆構成チェッカー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>ES・レポート文字数＆構成チェッカー</h1>
+      <p class="subtitle">就活ES・大学レポートの文字数調整とPREP構成チェックをブラウザだけで完結</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card editor-section" aria-labelledby="editor-heading">
+      <div class="section-header">
+        <h2 id="editor-heading">文章入力</h2>
+        <div class="editor-actions">
+          <button type="button" id="copy-btn" class="btn btn-primary">1クリックコピー</button>
+          <button type="button" id="clear-btn" class="btn btn-ghost">クリア</button>
+        </div>
+      </div>
+
+      <label for="text-input" class="visually-hidden">ES・レポートの本文を入力してください</label>
+      <textarea
+        id="text-input"
+        rows="10"
+        placeholder="ここにES（エントリーシート）やレポートの文章を入力・貼り付けしてください...&#10;&#10;例：&#10;【結論】私の強みは課題解決力です。&#10;【理由】〇〇のアルバイトで〜&#10;【具体例】実際に〜&#10;【結論】この経験を活かし〜"
+      ></textarea>
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+
+      <div class="counts-grid" aria-label="文字数カウント結果">
+        <div class="count-box">
+          <span class="count-label">空白・改行込み</span>
+          <strong id="count-with-spaces" class="count-value">0</strong>
+          <span class="count-unit">文字</span>
+        </div>
+        <div class="count-box">
+          <span class="count-label">空白なし</span>
+          <strong id="count-without-spaces" class="count-value">0</strong>
+          <span class="count-unit">文字</span>
+        </div>
+        <div class="count-box">
+          <span class="count-label">改行なし</span>
+          <strong id="count-without-newlines" class="count-value">0</strong>
+          <span class="count-unit">文字</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card progress-section" aria-labelledby="target-heading">
+      <div class="section-header">
+        <h2 id="target-heading">目標文字数プログレス</h2>
+        <span id="target-status" class="target-status">0 / 400 文字（0%）</span>
+      </div>
+
+      <div class="target-selector" role="group" aria-label="目標文字数の選択">
+        <button type="button" class="target-btn" data-target="200">200字</button>
+        <button type="button" class="target-btn is-active" data-target="400" aria-pressed="true">400字</button>
+        <button type="button" class="target-btn" data-target="800">800字</button>
+        <button type="button" class="target-btn" data-target="1200">1200字</button>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="target-hint" class="target-hint">あと 400 文字で目標達成です（空白・改行込み基準）</p>
+    </section>
+
+    <section class="card prep-section" aria-labelledby="prep-heading">
+      <div class="section-header">
+        <h2 id="prep-heading">PREP構成チェックリスト</h2>
+        <span id="prep-badge" class="prep-badge">0 / 4 完了</span>
+      </div>
+      <p class="prep-desc">説得力のあるES・レポートの基本型「PREP法」が揃っているか確認しましょう。</p>
+
+      <ul class="prep-list">
+        <li>
+          <label class="prep-item">
+            <input type="checkbox" class="prep-checkbox" data-step="point-1">
+            <span class="prep-text">
+              <strong>P：Point（結論）</strong>
+              <small>問いに対する答え・主張を冒頭で一言で述べている</small>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label class="prep-item">
+            <input type="checkbox" class="prep-checkbox" data-step="reason">
+            <span class="prep-text">
+              <strong>R：Reason（理由）</strong>
+              <small>なぜその結論になるのか、根拠や背景を説明している</small>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label class="prep-item">
+            <input type="checkbox" class="prep-checkbox" data-step="example">
+            <span class="prep-text">
+              <strong>E：Example（具体例）</strong>
+              <small>数字や固有名詞・行動プロセスを含む体験やデータを示している</small>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label class="prep-item">
+            <input type="checkbox" class="prep-checkbox" data-step="point-2">
+            <span class="prep-text">
+              <strong>P：Point（再結論・まとめ）</strong>
+              <small>具体例を踏まえ、入社後・研究でどう活かすかで締めている</small>
+            </span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="cta-banner" aria-label="関連コンテンツのご案内">
+      <div class="cta-content">
+        <span class="cta-tag">500円 noteパック</span>
+        <h2>「文字数が足りない・まとまらない」を5分で解決</h2>
+        <p>そのままコピペして使えるPREPテンプレート＆AIプロンプト10選を公開中。ES・大学レポートの構成作りを最速化します。</p>
+      </div>
+      <a href="[PLACEHOLDER_NOTE_URL]" class="btn btn-cta" target="_blank" rel="noopener noreferrer">
+        テンプレ＆プロンプト10選を見る
+      </a>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>入力内容はブラウザ内のみで処理され、外部サーバーへ送信されません。</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

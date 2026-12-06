@@ -94,6 +94,39 @@ body {
 .editor-actions {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.template-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.template-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.btn-chip {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-chip:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .btn {
@@ -190,10 +223,33 @@ textarea:focus {
   margin-left: 2px;
 }
 
+.sub-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sub-counts strong {
+  color: var(--text);
+}
+
 .target-status {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--primary);
+}
+
+.target-status.is-complete {
+  color: var(--success);
+}
+
+.target-status.is-over {
+  color: var(--warning);
 }
 
 .target-selector {
@@ -201,6 +257,47 @@ textarea:focus {
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   margin-bottom: 12px;
+}
+
+.custom-target {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 0 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.custom-target:focus-within {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.custom-target.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.custom-target input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 8px 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  outline: none;
+}
+
+.custom-target-unit {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .target-btn {
@@ -300,6 +397,11 @@ textarea:focus {
   background: var(--bg);
 }
 
+.prep-item.is-checked {
+  background: var(--success-soft);
+  border-color: #bbf7d0;
+}
+
 .prep-item input[type="checkbox"] {
   width: 18px;
   height: 18px;
@@ -386,6 +488,14 @@ textarea:focus {
 
   .card {
     padding: 22px;
+  }
+
+  .target-selector {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(120px, 1.4fr);
+  }
+
+  .custom-target {
+    grid-column: auto;
   }
 
   .cta-banner {

@@ -19,9 +19,17 @@
       <div class="section-header">
         <h2 id="editor-heading">文章入力</h2>
         <div class="editor-actions">
+          <button type="button" id="undo-clear-btn" class="btn btn-ghost" hidden>元に戻す</button>
           <button type="button" id="copy-btn" class="btn btn-primary">1クリックコピー</button>
           <button type="button" id="clear-btn" class="btn btn-ghost">クリア</button>
         </div>
+      </div>
+
+      <div class="template-bar" role="group" aria-label="PREPテンプレート挿入">
+        <span class="template-label">PREPテンプレ挿入：</span>
+        <button type="button" class="btn-chip" data-template="es">ガクチカ・自己PR</button>
+        <button type="button" class="btn-chip" data-template="motivation">志望動機</button>
+        <button type="button" class="btn-chip" data-template="report">大学レポート</button>
       </div>
 
       <label for="text-input" class="visually-hidden">ES・レポートの本文を入力してください</label>
@@ -49,6 +57,12 @@
           <span class="count-unit">文字</span>
         </div>
       </div>
+
+      <div class="sub-counts" aria-label="詳細カウント">
+        <span>行数：<strong id="count-lines">0</strong> 行</span>
+        <span>段落数：<strong id="count-paragraphs">0</strong> 段落</span>
+        <span>原稿用紙(400字)：<strong id="count-manuscript">0</strong> 枚分</span>
+      </div>
     </section>
 
     <section class="card progress-section" aria-labelledby="target-heading">
@@ -62,6 +76,11 @@
         <button type="button" class="target-btn is-active" data-target="400" aria-pressed="true">400字</button>
         <button type="button" class="target-btn" data-target="800">800字</button>
         <button type="button" class="target-btn" data-target="1200">1200字</button>
+        <label class="custom-target">
+          <span class="visually-hidden">任意の目標文字数</span>
+          <input type="number" id="custom-target-input" min="1" max="10000" step="10" inputmode="numeric" placeholder="任意(例:600)">
+          <span class="custom-target-unit">字</span>
+        </label>
       </div>
 
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">

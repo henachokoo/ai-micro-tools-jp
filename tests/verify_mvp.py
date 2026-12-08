@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MVP verification script for ai-micro-tools-jp (stdlib only).
 
-FLAT-LAYOUT variant for the GitHub repo (henachokoo/ai-micro-tools-jp):
+FLAT-LAYOUT variant for the GitHub repo (wotaby/ai-micro-tools-jp):
 the repo root holds index.html / style.css / app.js directly (no web/
 subdirectory, no products/ directory). The note pack lives in Drive, not
 in the repo, so it is not checked here; Muse verifies it locally with the
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT  # flat repo layout: web files live at the repo root
-ALLOWED_CTA_URL = "https://note.com/henachokoo/n/n4bab19c9d0ff"
+ALLOWED_CTA_URL = "https://note.com/wotaby/n/n4bab19c9d0ff"
 
 
 class AssetReferenceParser(HTMLParser):
